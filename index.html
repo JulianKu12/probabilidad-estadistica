@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Probabilidad y Estadística </title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <nav>
+        <button onclick="mostrar('datos')">Datos</button>
+        <button onclick="mostrar('frecuencias')">Frecuencias</button>
+        <button onclick="mostrar('conjuntos')">Conjuntos</button>
+        <button onclick="mostrar('probabilidad')">Probabilidad</button>
+        <button onclick="mostrar('combinatoria')">Combinatoria</button>
+        <button onclick="mostrar('graficas')">Gráficas</button>
+        <button onclick="mostrar('multiplicativa')">Regla Multiplicativa</button>
+    </nav>
+
+
+
+
+    <div id="datos">
+        <h1>Ingreso de Datos</h1>
+        <p>Escribe los números separados por comas (mínimo 20)</p>
+        
+        <textarea id="inputDatos" rows="4" cols="50"
+            placeholder="Ej: 10, 25, 33, 47, 52..."></textarea>
+
+        <br><br>
+
+        <button onclick="calcular()">Calcular</button>
+        <button onclick="generarAleatorios()">Generar Aleatorios</button>
+
+        <br><br>
+
+
+        <div id="resultados"></div>
+    </div>
+
+    <div id="frecuencias">
+        <h1>Tabla de Frecuencias</h1>
+        <p>Primero ingresa los datos en la sección de Datos</p>
+
+        <label>Número de clases:</label>
+        <input type="number" id="numClases" value="4" min="3" max="20">
+
+        <br><br>
+
+        <button onclick="calcularFrecuencias()">Generar Tabla</button>
+
+        <br><br>
+
+        <div id="tablaFrecuencias"></div>
+    </div>
+
+    <div id="conjuntos">
+        <h1>Operaciones de Conjuntos</h1>
+
+        <p>Conjunto A:</p>
+        <input type="text" id="conjuntoA" placeholder="Ej: 1, 2, 3, 4, 5">
+
+        <br><br>
+
+        <p>Conjunto B:</p>
+        <input type="text" id="conjuntoB" placeholder="Ej: 3, 4, 5, 6, 7">
+
+        <br><br>
+
+        <p>Universo U (para complemento):</p>
+        <input type="text" id="universo" placeholder="Ej: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+
+        <br><br>
+
+        <button onclick="calcularConjuntos()">Calcular</button>
+
+        <br><br>
+
+        <div id="resultadoConjuntos"></div>
+
+    </div>
+
+    <div id="probabilidad">
+        <h1>Probabilidad</h1>
+        <p>Probabilidad Clásica</p>
+        <p>P(A) = casos favorables / casos posibles</p>
+
+        <label>Casos favorables:</label>
+        <input type="number" id="favorables" value="3" min="0">
+
+        <br><br>
+
+        <label>Casos posibles:</label>
+        <input type="number" id="posibles" value="10" min="1">
+
+        <br><br>
+
+        <button onclick="calcularProbabilidad()">Calcular</button>
+
+        <br><br>
+
+        <div id="resultadoProbabilidad"></div>
+
+    </div>
+
+    <div id="combinatoria">
+        <h1>Permutaciones y Combinaciones</h1>
+
+        <h2>Factorial</h2>
+        <label>n:</label>
+        <input type="number" id="factN" value="5" min="0" max="20">
+        <button onclick="calcularFactorial()">Calcular n!</button>
+        <div id="resultadoFactorial"></div>
+
+        <br>
+
+        <h2>Permutaciones P(n, r)</h2>
+        <p>P(n, r) = n! / (n - r)!</p>
+        <label>n:</label>
+        <input type="number" id="permN" value="10" min="1">
+        <label>r:</label>
+        <input type="number" id="permR" value="3" min="0">
+        <button onclick="calcularPermutaciones()">Calcular P(n, r)</button>
+        <div id="resultadoPermutaciones"></div>
+
+
+        <br>
+
+        <h2>Combinaciones C(n, r)</h2>
+        <p>C(n, r) = n! / (r! * (n - r)!)</p>
+        <label>n:</label>
+        <input type="number" id="combN" value="10" min="1">
+        <label>r:</label>
+        <input type="number" id="combR" value="3" min="0">
+        <button onclick="calcularCombinaciones()">Calcular C(n, r)</button>
+        <div id="resultadoCombinaciones"></div>
+    </div>
+
+    <div id="graficas">
+        <h1>Gráficas</h1>
+        <p>Primero ingresa los datos en la sección de Datos</p>
+        <p>Usa el mismo número de clases que en la tabla de frecuencias para que los resultados coincidan</p>
+
+        <label>Número de clases:</label>
+        <input type="number" id="numClasesGraficas" value="7" min="3" max="20">
+
+        <br><br>
+
+        <button onclick="generarGraficas()">Generar Gráficas</button>
+
+        <br><br>
+
+        <h2>Histogramas</h2>
+        <canvas id="histograma"></canvas>
+
+        <h2>Polígono de Frecuencias</h2>
+        <canvas id="poligono"></canvas>
+
+        <h2>Ojiva</h2>
+        <canvas id="ojiva"></canvas>
+
+        <h2>Diagrama de Pareto</h2>
+        <canvas id="pareto"></canvas>
+    </div>
+
+    <div id="multiplicativa">
+        <h1>Regla Multiplicativa</h1>
+
+        <p>Evento 1:</p>
+        <input type="text" id="nombreEvento1" placeholder="Ej: Lluvia">
+        <label>P(Evento 1):</label>
+        <input type="number" id="pEvento1" value="0.4" step="0.01" min="0" max="1">
+
+        <br><br>
+
+        <p>Evento 2:</p>
+        <input type="text" id="nombreEvento2" placeholder="Ej: Accidente">
+        <label>P(Evento 2 | Evento 1):</label>
+        <input type="number" id="pEvento2dado1" value="0.3" step="0.01" min="0" max="1">
+
+        <br><br>
+
+        <label>P(Evento 2 | NO Evento 1):</label>
+        <input type="number" id="pEvento2dado2" value="0.1" step="0.01" min="0" max="1">
+
+        <br><br>
+
+        <button onclick="calcularMultiplicativa()">Calcular</button>
+
+        <br><br>
+
+        <div id="resultadoMultiplicativa"></div>
+
+        <br>
+
+        <canvas id="arbol" width="800" height="300"></canvas>
+    </div>
+
+
+
+
+    <script>
+
+        let chartHistograma = null;
+        let chartPoligono = null;
+        let chartOjiva = null;
+        let chartPareto = null;
+
+        function mostrar(id) {
+        const secciones = ['datos', 'frecuencias', 'conjuntos', 'probabilidad', 'combinatoria', 'graficas', 'multiplicativa'];
+        secciones.forEach(s => {
+            document.getElementById(s).style.display = 'none';
+        });
+        document.getElementById(id).style.display = 'block';
+        }
+
+        // Mostrar la primera seccion al cargar
+        mostrar('datos');
+
+
+
+        function calcular() {
+            const texto = document.getElementById('inputDatos').value;
+
+            const datos = texto.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+
+            if (datos.length < 20) {
+                alert('Necesitas ingresar mínimo 20 datos');
+                return;
+            }
+
+            const ordenados = [...datos].sort((a, b) => a - b);
+
+            const media = datos.reduce((suma, n) => suma + n, 0) / datos.length;
+
+            const mitad = Math.floor(ordenados.length / 2);
+            const mediana = ordenados.length % 2 === 0
+                ? (ordenados[mitad - 1] + ordenados[mitad]) / 2
+                : ordenados[mitad];
+
+            const minimo = ordenados[0];
+            const maximo = ordenados[ordenados.length - 1];
+            const rango = maximo - minimo;
+
+            // Calcular moda
+            const frecuencias = {};
+            datos.forEach(n => {
+                frecuencias[n] = (frecuencias[n] || 0) + 1;
+            });
+
+            const maxFrecuencia = Math.max(...Object.values(frecuencias));
+            const moda = Object.keys(frecuencias)
+                .filter(n => frecuencias[n] === maxFrecuencia)
+                .map(Number);
+
+            document.getElementById('resultados').innerHTML = `
+                <p>Media: ${media.toFixed(2)}</p>
+                <p>Mediana: ${mediana}</p>
+                <p>Mínimo: ${minimo}</p>
+                <p>Máximo: ${maximo}</p>
+                <p>Rango: ${rango}</p>
+                <p>Moda: ${moda.join(', ')}</p>
+            `;
+        }
+        
+
+        function generarAleatorios() {
+            const numeros = [];
+            for (let i = 0; i < 25; i++) {
+                numeros.push(Math.floor(Math.random() * 100) + 1);
+            }
+            document.getElementById('inputDatos').value = numeros.join(', ');
+        }
+
+
+        function calcularFrecuencias() {
+            const texto = document.getElementById('inputDatos').value;
+            const datos = texto.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+
+            if (datos.length < 20) {
+                alert('Primero ingresa los datos en la sección de Datos (mínimo 20)');
+                return;
+            }
+
+
+            const k = parseInt(document.getElementById('numClases').value);
+            const minimo = Math.min(...datos);
+            const maximo = Math.max(...datos);
+            const amplitud = (maximo - minimo) / k;
+
+            if (amplitud === 0) {
+                alert('Todos los datos son iguales, no se pueden crear clases');
+                return;
+            }
+
+            let tabla = '<table border="1" cellpadding="8"> <tr> <th>Clase</th> <th>fi</th> <th>fr</th> <th>Fi</th> <th>Fr</th> </tr>';
+            
+            let Fi = 0;
+            let Fr = 0;
+
+            for (let i = 0; i < k; i++) {
+                const limiteInf = minimo + i * amplitud;
+                const limiteSup = minimo + (i + 1) * amplitud;
+
+                const fi = datos.filter(n => i === k - 1
+                ? n >= limiteInf && n <= limiteSup
+                : n >= limiteInf && n < limiteSup).length;
+                const fr = fi / datos.length;
+                Fi += fi;
+                Fr += fr;
+
+                tabla += `<tr>
+                    <td> ${limiteInf.toFixed(2)} - ${limiteSup.toFixed(2)} </td>
+                    <td> ${fi} </td>
+                    <td> ${fr.toFixed(4)} </td>
+                    <td> ${Fi}</td>
+                    <td> ${Fr.toFixed(4)}</td>
+                </tr>`;
+            }
+
+            tabla += `<tr>
+                <td><strong>Total</strong></td>
+                <td><strong>${datos.length}</strong></td>
+                <td><strong>1.0000</strong></td>
+                <td><strong>${datos.length}</strong></td>
+                <td><strong>1.0000</strong></td>
+            </tr>`;
+            tabla += '</table>';
+            document.getElementById('tablaFrecuencias').innerHTML = tabla;
+        }
+
+
+        function generarGraficas() {
+            if (chartHistograma) { chartHistograma.destroy(); }
+            if (chartPoligono) { chartPoligono.destroy(); }
+            if (chartOjiva) { chartOjiva.destroy(); }
+            if (chartPareto) { chartPareto.destroy(); }
+
+
+            const texto = document.getElementById('inputDatos').value;
+            const datos = texto.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+
+            if (datos.length < 20) {
+                alert('Primero ingresa los datos en la sección de Datos (mínimo 20)');
+                return;
+            }
+
+            const k = parseInt(document.getElementById('numClasesGraficas').value);
+            const minimo = Math.min(...datos);
+            const maximo = Math.max(...datos);
+            const amplitud = (maximo - minimo) / k;
+
+            if (amplitud === 0) {
+                alert('Todos los datos son iguales, no se pueden crear clases');
+                return;
+            }
+
+            const etiquetas = [];
+            const fi = [];
+
+            for (let i = 0; i < k; i++) {
+                const limiteInf = minimo + i * amplitud;
+                const limiteSup = minimo + (i + 1) * amplitud;
+
+                etiquetas.push(`${limiteInf.toFixed(1)} - ${limiteSup.toFixed(1)}`);
+
+                const count = datos.filter(n => i === k - 1
+                    ? n >= limiteInf && n <= limiteSup
+                    : n >= limiteInf && n < limiteSup).length;
+                fi.push(count);
+            }
+
+            chartHistograma = new Chart(document.getElementById('histograma'), {
+                type: 'bar',
+                data: {
+                    labels: etiquetas,
+                    datasets: [{
+                        label: 'Frecuencia Absoluta',
+                        data: fi,
+                        backgroundColor: 'rgba(0,200,255,0.5)',
+                        borderColor: 'rgba(0,200,255,1)',
+                        borderWidth: 1,
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } },
+                        y: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } }
+                    }
+                }
+            });
+
+            //poligono de frecuencias
+            chartPoligono = new Chart(document.getElementById('poligono'), {
+                type: 'line',
+                data: {
+                    labels: etiquetas,
+                    datasets: [{
+                        label: 'Frecuencia',
+                        data: fi,
+                        borderColor: 'rgba(0,255,180,1)',
+                        backgroundColor: 'rgba(0,255,180,0.15)',
+                        fill: true,
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } },
+                        y: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } }
+                    }
+                }
+            });
+
+            const Fi = [];
+            let acumulado = 0;
+            fi.forEach(f => {
+                acumulado += f;
+                Fi.push(acumulado);
+            });
+
+            //ojiva
+            chartOjiva = new Chart(document.getElementById('ojiva'), {
+                type: 'line',
+                data: {
+                    labels: etiquetas,
+                    datasets: [{
+                        label: 'Frecuencia Acumulada',
+                        data: Fi,
+                        borderColor: 'rgba(150,0,255,1)',
+                        backgroundColor: 'rgba(150,0,255,0.15)',
+                        fill: true,
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } },
+                        y: { ticks: { color: '#ffffff' }, grid: { color: 'rgba(0,200,255,0.1)' } }
+                    }
+                }
+            });
+
+            //pareto
+            const paretoOrdenado = [...fi]
+                .map((f, i) => ({ fi: f, etiqueta: etiquetas[i] }))
+                .sort((a, b) => b.fi - a.fi);
+
+            const paretoEtiquetas = paretoOrdenado.map(p => p.etiqueta);
+            const paretoFi = paretoOrdenado.map(p => p.fi);
+            const total = paretoFi.reduce((s, f) => s + f, 0);
+
+            const paretoPct = [];
+            let acumPct = 0;
+            paretoFi.forEach(f => {
+                acumPct += (f / total) * 100;
+                paretoPct.push(parseFloat(acumPct.toFixed(2)));
+            });
+
+            chartPareto = new Chart(document.getElementById('pareto'), {
+                type: 'bar',
+                data: {
+                    labels: paretoEtiquetas,
+                    datasets: [
+                        {
+                            label: 'Frecuencia',
+                            data: paretoFi,
+                            backgroundColor: 'rgba(0,200,255,0.6)',
+                            borderColor: 'rgba(0,200,255,1)',
+                            borderWidth: 1,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '% Acumulado',
+                            data: paretoPct,
+                            type: 'line',
+                            borderColor: 'rgba(0,255,180,1)',
+                            backgroundColor: 'transparent',
+                            yAxisID: 'y2'
+                        }
+                    ]
+                },
+                options: {
+                    plugins: {
+                        legend: { labels: { color: '#ffffff' } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#b0e0ff' }, grid: { color: 'rgba(0,200,255,0.1)' } },
+                        y: { beginAtZero: true, ticks: { color: '#b0e0ff' }, grid: { color: 'rgba(0,200,255,0.1)' } },
+                        y2: { position: 'right', min: 0, max: 100, ticks: { color: '#b0e0ff' }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+
+        function calcularConjuntos() {
+            const A = new Set(document.getElementById('conjuntoA').value.split(',').map(n => n.trim()).filter(n => n !== ''));
+            const B = new Set(document.getElementById('conjuntoB').value.split(',').map(n => n.trim()).filter(n => n !== ''));
+            const U = new Set(document.getElementById('universo').value.split(',').map(n => n.trim()).filter(n => n !== ''));
+
+            const union = new Set([...A, ...B]);
+            const interseccion = new Set([...A].filter(n => B.has(n)));
+            const diferenciaAB = new Set([...A].filter(n => !B.has(n)));
+            const diferenciaBA = new Set([...B].filter(n => !A.has(n)));
+            const complementoA = U.size > 0 ? new Set([...U].filter(n => !A.has(n))) : null;
+            const complementoB = U.size > 0 ? new Set([...U].filter(n => !B.has(n))) : null;
+
+            document.getElementById('resultadoConjuntos').innerHTML = `
+                <p> A = {${[...A].join(', ')}} </p>
+                <p> B = {${[...B].join(', ')}} </p>  
+                <p> U = {${[...U].join(', ')}} </p>
+                <p> A U B = {${[...union].join(', ')}} </p>
+                <p> A ∩ B = {${[...interseccion].join(', ')}} </p>
+                <p> A - B = {${[...diferenciaAB].join(', ')}} </p>
+                <p> B - A = {${[...diferenciaBA].join(', ')}} </p>
+                <p> A' (complemento) = ${complementoA ? '{' + [...complementoA].join(', ') + '}' : 'Ingresa el universo U'} </p>
+                <p> B' (complemento) = ${complementoB ? '{' + [...complementoB].join(', ') + '}' : 'Ingresa el universo U'} </p>
+            `;
+                
+
+        }
+
+
+        function calcularProbabilidad() {
+            const favorables = parseFloat(document.getElementById('favorables').value);
+            const posibles = parseFloat(document.getElementById('posibles').value);
+
+            if (favorables > posibles) {
+
+                alert('Los casos favorables no pueden ser mayores que los casos posibles');
+                return;
+            }
+
+            const probabilidad = favorables / posibles;
+
+            document.getElementById('resultadoProbabilidad').innerHTML = `
+                <p> P(A) = ${favorables} / ${posibles} </p>
+                <p> P(A) = ${probabilidad.toFixed(4)} </p>
+                <p> En porcentaje: ${(probabilidad * 100).toFixed(2)}% </p>
+                <p> En fracción: ${favorables} / ${posibles} </p>
+            `;
+        }   
+
+        function calcularMultiplicativa() {
+            const nombre1 = document.getElementById('nombreEvento1').value || 'Evento 1';
+            const nombre2 = document.getElementById('nombreEvento2').value || 'Evento 2';
+
+            if (nombre1.length > 15) {
+                alert('El nombre del Evento 1 es demasiado largo, se acortará a 15 caracteres');
+                return;
+            }
+
+            if (nombre2.length > 15) {
+                alert('El nombre del Evento 2 es demasiado largo, se acortará a 15 caracteres');
+                return;
+            }
+
+            if (nombre1 === nombre2) {
+                alert('Los nombres de los eventos no pueden ser iguales');
+                return;
+            }
+
+            const p1 = parseFloat(document.getElementById('pEvento1').value);
+            const p2dado1 = parseFloat(document.getElementById('pEvento2dado1').value);
+            const p2dado2 = parseFloat(document.getElementById('pEvento2dado2').value);
+
+            const q1 = parseFloat((1 - p1).toFixed(4));
+            const q2dado1 = parseFloat((1 - p2dado1).toFixed(4));
+            const q2dado2 = parseFloat((1 - p2dado2).toFixed(4));
+
+            const p1y2 = parseFloat((p1 * p2dado1).toFixed(4));
+            const p1yno2 = parseFloat((p1 * q2dado1).toFixed(4));
+            const no1y2 = parseFloat((q1 * p2dado2).toFixed(4));
+            const no1yno2 = parseFloat((q1 * q2dado2).toFixed(4));
+
+            document.getElementById('resultadoMultiplicativa').innerHTML = `
+                <p> P(${nombre1}) = ${p1} </p>
+                <p> P(NO ${nombre1}) = ${q1} </p>
+                <br>
+                <p> P(${nombre1} y ${nombre2}) = ${p1} * ${p2dado1} = ${p1y2} </p>
+                <p> P(${nombre1} y NO ${nombre2}) = ${p1} * ${q2dado1} = ${p1yno2} </p>
+                <p> P(NO ${nombre1} y ${nombre2}) = ${q1} * ${p2dado2} = ${no1y2} </p>
+                <p> P(NO ${nombre1} y NO ${nombre2}) = ${q1} * ${q2dado2} = ${no1yno2} </p>
+                <br>
+                <p> Suma total = ${(p1y2 + p1yno2 + no1y2 + no1yno2).toFixed(4)} </p>
+            `;
+
+            dibujarArbol(nombre1, nombre2, p1, q1, p2dado1, q2dado1, p2dado2, q2dado2, p1y2, p1yno2, no1y2, no1yno2);
+
+        }
+
+
+        function dibujarArbol(nombre1, nombre2, p1, q1, p2dado1, q2dado1, p2dado2, q2dado2, p1y2, p1yno2, no1y2, no1yno2) {
+            const canvas = document.getElementById('arbol');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = '12px Arial';
+
+            // Coordenadas
+            const ox = 50, oy = 150;
+            const x1 = 250;
+            const y1a = 60, y1b = 240;
+            const x2 = 480;
+            const y2a = 20, y2b = 100, y2c = 200, y2d = 280;
+
+            // Punto de inicio
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('Inicio', ox - 40, oy + 5);
+
+            // Dibujar lineas nivel 1
+            ctx.strokeStyle = '#00c8ff';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1a); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1b); ctx.stroke();
+
+            // Dibujar lineas nivel 2
+            ctx.beginPath(); ctx.moveTo(x1, y1a); ctx.lineTo(x2, y2a); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x1, y1a); ctx.lineTo(x2, y2b); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x1, y1b); ctx.lineTo(x2, y2c); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x1, y1b); ctx.lineTo(x2, y2d); ctx.stroke();
+
+            // Etiquetas nivel 1
+            ctx.fillStyle = '#00ffb4';
+            ctx.fillText(`${nombre1} (${p1})`, x1 + 5, y1a - 5);
+            ctx.fillText(`NO ${nombre1} (${q1})`, x1 + 5, y1b + 15);
+
+            // Etiquetas nivel 2
+            ctx.fillStyle = '#00c8ff';
+            ctx.fillText(`${nombre2} (${p2dado1}) = ${p1y2}`, x2 + 5, y2a + 10);
+            ctx.fillText(`NO ${nombre2} (${q2dado1}) = ${p1yno2}`, x2 + 5, y2b + 10);
+            ctx.fillText(`${nombre2} (${p2dado2}) = ${no1y2}`, x2 + 5, y2c + 10);
+            ctx.fillText(`NO ${nombre2} (${q2dado2}) = ${no1yno2}`, x2 + 5, y2d + 10);
+        }
+
+        function calcularFactorial() {
+            const n = parseInt(document.getElementById('factN').value);
+
+            if (n < 0) {
+                alert('IMPORTANTE: El factorial no está definido para números negativos');
+                return;
+            }
+
+            let resultado = 1;
+            for (let i = 2; i <= n; i++) {
+                resultado *= i;
+            }
+
+            document.getElementById('resultadoFactorial').innerHTML = `
+                <p> ${n}! = ${resultado} </p>
+            `;
+        }
+
+
+        function calcularPermutaciones() {
+            const n = parseInt(document.getElementById('permN').value);
+            const r = parseInt(document.getElementById('permR').value);
+
+            if (r > n) {
+                alert('r no puede ser mayor que n');
+                return;
+            }
+
+            const resultado = factorial(n) / factorial(n - r);
+
+            document.getElementById('resultadoPermutaciones').innerHTML = `
+                <p>P(${n}, ${r}) = ${n}! / (${n} - ${r})!</p>
+                <p>P(${n}, ${r}) = ${factorial(n)} / ${factorial(n - r)}</p>
+                <p>P(${n}, ${r}) = ${resultado}</p>
+                <p>Hay  ${resultado} formas de ordenar ${r} elementos de ${n} (el orden importa)</p>
+            `;
+        }
+
+
+        function calcularCombinaciones() {
+            const n = parseInt(document.getElementById('combN').value);
+            const r = parseInt(document.getElementById('combR').value);
+
+            if (r > n) {
+                alert('r no puede ser mayor que n');
+                return;
+            }
+
+            const resultado = factorial(n) / (factorial(r) * factorial(n - r));
+
+            document.getElementById('resultadoCombinaciones').innerHTML = `
+                <p>C(${n}, ${r}) = ${n}! / (${r}! * (${n} - ${r})!)</p>
+                <p>C(${n}, ${r}) = ${factorial(n)} / (${factorial(r)} * ${factorial(n - r)})</p>
+                <p>C(${n}, ${r}) = ${resultado}</p>
+                <p>Hay  ${resultado} formas de elegir ${r} elementos de ${n} (el orden no importa)</p>
+            `;
+        }
+
+
+        function factorial(n) {
+            if (n === 0 || n === 1) return 1;
+            let resultado = 1;
+            for (let i = 2; i <= n; i++) {
+                resultado *= i;
+            }
+            return resultado;
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

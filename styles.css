@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #e0fff5;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    min-height: 100vh;
+}
+
+nav {
+    background-color: rgba(0,5,20,0.85);
+    border-bottom: 1px solid rgba(0,200,255,0.4);
+    padding: 14px 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid rgba(0,200,255,0.5);
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav button:hover {
+    background-color: rgba(0,200,255,0.15);
+    border-color: #00c8ff;
+    box-shadow: 0 0 14px rgba(0,200,255,0.5);
+    color: #fff;
+}
+
+div[id] {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 24px;
+    background-color: rgba(0,5,20,0.75);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    color: #00c8ff;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0,200,255,0.3);
+    text-shadow: 0 0 20px rgba(0,200,255,0.6);
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    color: #00e5ff;
+    margin: 24px 0 12px;
+    letter-spacing: 1px;
+}
+
+p, label {
+    font-size: 17px;
+    margin-bottom: 8px;
+    display: block;
+    color: #b0e0ff;
+}
+
+input, textarea, select {
+    background-color: rgba(0,200,255,0.05);
+    border: 1px solid rgba(0,200,255,0.3);
+    border-radius: 6px;
+    color: #e0f8ff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    padding: 10px 14px;
+    width: 100%;
+    margin-bottom: 12px;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #00c8ff;
+    box-shadow: 0 0 10px rgba(0,200,255,0.3);
+}
+
+button {
+    background: transparent;
+    border: 1px solid #00c8ff;
+    color: #00c8ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    padding: 10px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: rgba(0,200,255,0.15);
+    box-shadow: 0 0 16px rgba(0,200,255,0.5);
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+th {
+    background-color: rgba(0,200,255,0.1);
+    color: #00c8ff;
+    padding: 12px;
+    border: 1px solid rgba(0,200,255,0.2);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 10px 12px;
+    border: 1px solid rgba(0,200,255,0.1);
+    color: #c0e8ff;
+}
+
+tr:hover td {
+    background-color: rgba(0,200,255,0.07);
+}
+
+canvas {
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 6px;
+    margin-top: 12px;
+    max-width: 100%;
+}
+
+
+/* Cuadros de texto */
+textarea {
+    box-shadow: 0 0 10px rgba(0,200,255,0.2);
+}
+
+textarea:focus {
+    box-shadow: 0 0 20px rgba(0,200,255,0.5);
+}
+
+input[type="text"], input[type="number"] {
+    box-shadow: 0 0 8px rgba(0,200,255,0.2);
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+    box-shadow: 0 0 18px rgba(0,200,255,0.5);
+}
+
+/* Cajas de resultados */
+#resultados, #tablaFrecuencias, #resultadoConjuntos,
+#resultadoProbabilidad, #resultadoMultiplicativa,
+#resultadoFactorial, #resultadoPermutaciones, #resultadoCombinaciones {
+    background-color: rgba(0,200,255,0.05);
+    border: 1px solid rgba(0,200,255,0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+    box-shadow: 0 0 20px rgba(0,200,255,0.15);
+}
+
+#resultados p, #resultadoConjuntos p,
+#resultadoProbabilidad p, #resultadoMultiplicativa p,
+#resultadoFactorial p, #resultadoPermutaciones p,
+#resultadoCombinaciones p {
+    font-size: 18px;
+    color: #00e5ff;
+    text-shadow: 0 0 8px rgba(0,200,255,0.4);
+    margin-bottom: 6px;
+}
+
+
+
+#resultados p, #resultadoConjuntos p,
+#resultadoProbabilidad p, #resultadoMultiplicativa p,
+#resultadoFactorial p, #resultadoPermutaciones p,
+#resultadoCombinaciones p {
+    background-color: rgba(0,200,255,0.07);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-left: 3px solid #00c8ff;
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 10px rgba(0,200,255,0.1);
+}
